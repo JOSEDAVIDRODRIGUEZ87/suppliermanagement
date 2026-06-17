@@ -1,0 +1,91 @@
+<div class="row mt-4 mb-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body p-4">
+        <h5 class="card-title mb-3">Registro Manual</h5>
+        <app-manual-form></app-manual-form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body p-4">
+        <h5 class="card-title mb-3">Carga de Archivos</h5>
+        <app-upload-file></app-upload-file>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-body p-4">
+    <h5 class="card-title mb-4">Listado General de Proveedores</h5>
+
+    <div *ngIf="message" [class]="messageType === 'success' ? 'alert alert-success' : 'alert alert-danger'"
+      class="alert fade show mb-3">
+      {{ message }}
+    </div>
+
+    <div class="table-responsive" *ngIf="!isLoading">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>NIT</th>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let s of suppliers">
+            <td>{{s.nitCompany}}</td>
+            <td>{{s.nameCompany}}</td>
+            <td>
+              <span class="badge" [ngClass]="s.registrationStatus === 'ACTIVE' ? 'bg-success' : 'bg-danger'">
+                {{ s.registrationStatus }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-warning" (click)="selectForEdit(s)">Editar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" [class.show]="selectedSupplier" [style.display]="selectedSupplier ? 'block' : 'none'"
+  tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title">Editar Proveedor</h5>
+        <button type="button" class="btn-close" (click)="selectedSupplier = null"></button>
+      </div>
+      <form [formGroup]="editForm" (ngSubmit)="updateSupplier()">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label>Nombre Empresa</label>
+            <input formControlName="nameCompany" class="form-control"
+              [ngClass]="{'is-invalid': editForm.get('nameCompany')?.invalid && editForm.get('nameCompany')?.touched}">
+          </div>
+          <div class="mb-3">
+            <label>Estado</label>
+            <select formControlName="registrationStatus" class="form-select">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="IDLE">IDLE</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="selectedSupplier = null">Cancelar</button>
+          <button type="submit" class="btn btn-success" [disabled]="editForm.invalid">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="selectedSupplier" class="modal-backdrop fade show"></div>

@@ -1,0 +1,57 @@
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <h4 class="card-title text-primary mb-4">Registro Manual de Proveedor</h4>
+
+    <form [formGroup]="supplierForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label small">NIT / ID Fiscal</label>
+        <input formControlName="nitCompany" type="text" class="form-control" placeholder="Ej: 12345678-9"
+          [ngClass]="{'is-invalid': supplierForm.get('nitCompany')?.invalid && (supplierForm.get('nitCompany')?.dirty || supplierForm.get('nitCompany')?.touched)}">
+        <div *ngIf="supplierForm.get('nitCompany')?.errors?.['required']" class="invalid-feedback">
+          Este campo es obligatorio.
+        </div>
+        <div *ngIf="supplierForm.get('nitCompany')?.errors?.['pattern']" class="invalid-feedback">
+          Formato de NIT inválido. Debe ser numérico con guion. Ejm: 12345678-9
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small">Nombre de la Empresa</label>
+        <input formControlName="nameCompany" type="text" class="form-control" placeholder="Razón Social"
+          [ngClass]="{'is-invalid': supplierForm.get('nameCompany')?.invalid && (supplierForm.get('nameCompany')?.dirty || supplierForm.get('nameCompany')?.touched)}">
+
+        <div *ngIf="supplierForm.get('nameCompany')?.errors?.['required']" class="invalid-feedback">
+          Este campo es obligatorio.
+        </div>
+
+        <div *ngIf="supplierForm.get('nameCompany')?.errors?.['pattern']" class="invalid-feedback">
+          El nombre debe ser alfanumérico (letras y números).
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label small">País</label>
+        <input formControlName="country" type="text" class="form-control" placeholder="Ej: Colombia"
+          [ngClass]="{'is-invalid': supplierForm.get('country')?.invalid && (supplierForm.get('country')?.dirty || supplierForm.get('country')?.touched)}">
+        <div *ngIf="supplierForm.get('country')?.errors?.['required']" class="invalid-feedback">
+          Este campo es obligatorio.
+        </div>
+        <div *ngIf="supplierForm.get('country')?.errors?.['pattern']" class="invalid-feedback">
+          Este campo debe ser solo texto. No se permiten caracteres especiales ni números.
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label small">Estado de Registro</label>
+        <select formControlName="registrationStatus" class="form-select">
+          <option value="ACTIVO">ACTIVO</option>
+          <option value="INACTIVO">INACTIVO</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="supplierForm.invalid" class="btn btn-primary w-100 py-2 fw-bold">
+        {{ supplierForm.pending ? 'Registrando...' : 'Registrar Proveedor' }}
+      </button>
+    </form>
+  </div>
+</div>

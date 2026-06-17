@@ -1,0 +1,18 @@
+# Eclipse
+.metadata/
+
+# Logs
+*.log
+
+# Java
+target/
+*.class
+
+# Node
+node_modules/
+
+# VS Code
+.vscode/
+
+# Zip
+*.zip
