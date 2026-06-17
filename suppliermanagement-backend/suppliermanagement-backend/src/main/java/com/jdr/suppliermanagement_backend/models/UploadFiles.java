@@ -29,7 +29,10 @@ public class UploadFiles {
 
 	@Column(name = "upload_date", updatable = false)
 	private LocalDateTime uploadDate;
-
+	
+	@Column(name = "processed_at")
+    private LocalDateTime processedAt;
+	
 	@PrePersist
 	protected void onCreate() {
 		this.uploadDate = LocalDateTime.now();
